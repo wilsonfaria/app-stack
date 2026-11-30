@@ -1,0 +1,14 @@
+.next
+node_modules
+pnpm-lock.yaml
+drizzle/meta
+playwright-report
+test-results
+coverage
+
+# Third-party skills are kept byte-for-byte
+.claude/skills/grill-me
+.claude/skills/grilling
+.claude/skills/react-best-practices
+.claude/skills/composition-patterns
+.claude/skills/web-design-guidelines

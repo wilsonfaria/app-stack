@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App Stack
 
-## Getting Started
+Template para aplicações web com login, cadastros, dashboards e busca semântica.
+**Next.js · TypeScript · PostgreSQL + pgvector · Drizzle · Better Auth · shadcn/ui · pg-boss · Docker/Coolify.**
 
-First, run the development server:
+## Começar um projeto novo
+
+Requisitos: Node.js 24+, Git, Docker Desktop rodando. O pnpm é instalado pelo script, se faltar.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/wilsonfaria/app-stack.git meu-projeto
+cd meu-projeto
+node scripts/setup.mjs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O script:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. pergunta o nome do projeto e a URL do **repositório novo** (ou cria um privado com o `gh`);
+2. apaga o histórico do template e cria um git novo apontando só para o repositório novo.
+   O template fica como remote `template` **com push desativado**: ele nunca é alterado;
+3. gera o `.env` com segredos aleatórios e uma porta livre para o Postgres;
+4. instala os pacotes, sobe o Postgres + pgvector no Docker e aplica as migrações;
+5. roda tipos, lint, formatação e testes;
+6. faz o primeiro commit e o push para o repositório novo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Depois: `pnpm dev:all` e abra http://localhost:3000.
 
-## Learn More
+Colegas que clonarem o **projeto** rodam o mesmo `node scripts/setup.mjs` (ou `pnpm run setup`): ele só prepara
+o ambiente (.env, pacotes, banco, migrações).
 
-To learn more about Next.js, take a look at the following resources:
+## O que vem pronto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Cadastro/login com sessão em cookie httpOnly, rate limit e bloqueio de senhas vazadas
+- Módulo de exemplo **Documentos**: upload validado, fila, worker gerando embeddings, busca semântica com pgvector
+- RLS no Postgres com papel restrito `app_runtime` (teste de integração prova o isolamento)
+- Sistema visual com tokens (`src/styles/tokens.css`) e página viva em `/design`
+- Headers de segurança, CSP, checklist de 20 itens (`docs/security-checklist.md`)
+- CI: tipos, lint, formatação, testes com Postgres real, build, Playwright, `pnpm audit`, gitleaks, imagens Docker
+- `AGENTS.md`, skills próprias e de terceiros em `.claude/skills`, plugins do time em `.claude/settings.json`
+- Dockerfile com targets `app` e `worker` para o Coolify (`docs/deploy.md`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Comandos
 
-## Deploy on Vercel
+| Comando                                | O que faz                                  |
+| -------------------------------------- | ------------------------------------------ |
+| `pnpm dev:all`                         | web + worker em modo dev                   |
+| `pnpm check`                           | tipos, lint, formatação e testes           |
+| `pnpm build`                           | build de produção                          |
+| `pnpm test:e2e`                        | jornadas no Playwright (desktop e celular) |
+| `pnpm db:generate` / `pnpm db:migrate` | gerar / aplicar migrações                  |
+| `pnpm db:studio`                       | Drizzle Studio                             |
+| `pnpm db:up` / `pnpm db:down`          | subir / parar o Postgres local             |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Documentação
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `AGENTS.md`: regras do padrão (lidas por pessoas e agentes)
+- `docs/adr/`: decisões de arquitetura
+- `docs/security-checklist.md`: os 20 controles de segurança e onde estão
+- `docs/deploy.md`: publicação no Coolify, backup e restauração

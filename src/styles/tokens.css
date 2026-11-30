@@ -1,0 +1,57 @@
+/*
+ * Design tokens: the identity of every app built from this stack.
+ * To rebrand a project, change ONLY --brand-hue (and, if needed, --brand-chroma) here.
+ * Components never use raw colors: they use semantic tokens (primary, muted, success...).
+ * Keep this file in sync with the site/blog stack so both families look alike.
+ */
+:root {
+  --brand-hue: 245;
+  --brand-chroma: 0.14;
+
+  --brand-50: oklch(0.97 calc(var(--brand-chroma) * 0.15) var(--brand-hue));
+  --brand-100: oklch(0.93 calc(var(--brand-chroma) * 0.3) var(--brand-hue));
+  --brand-200: oklch(0.87 calc(var(--brand-chroma) * 0.5) var(--brand-hue));
+  --brand-300: oklch(0.79 calc(var(--brand-chroma) * 0.75) var(--brand-hue));
+  --brand-400: oklch(0.7 var(--brand-chroma) var(--brand-hue));
+  --brand-500: oklch(0.6 var(--brand-chroma) var(--brand-hue));
+  --brand-600: oklch(0.5 var(--brand-chroma) var(--brand-hue));
+  --brand-700: oklch(0.42 calc(var(--brand-chroma) * 0.9) var(--brand-hue));
+  --brand-800: oklch(0.34 calc(var(--brand-chroma) * 0.75) var(--brand-hue));
+  --brand-900: oklch(0.26 calc(var(--brand-chroma) * 0.6) var(--brand-hue));
+
+  /* Feedback colors (status badges, toasts, alerts) */
+  --success: oklch(0.55 0.13 155);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.25 0.05 75);
+  --info: var(--brand-500);
+  --info-foreground: oklch(0.99 0 0);
+}
+
+.dark {
+  --success: oklch(0.7 0.13 155);
+  --success-foreground: oklch(0.18 0.03 155);
+  --warning: oklch(0.82 0.14 75);
+  --warning-foreground: oklch(0.22 0.05 75);
+  --info: var(--brand-400);
+  --info-foreground: oklch(0.18 0.03 245);
+}
+
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+}
