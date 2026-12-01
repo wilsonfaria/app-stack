@@ -5,8 +5,9 @@ description: Implementa embeddings e busca semântica com PostgreSQL + pgvector 
 
 # pgvector
 
-Implementação de referência: `src/modules/documents/` (schema, `jobs.ts`, `queries.ts > searchDocuments`) e
-`src/lib/ai/embeddings.ts`.
+Implementação de referência: [reference.md](reference.md) (fila, worker, schema com HNSW, chunking, job) e a busca
+`searchDocuments` em `../novo-modulo/reference.md`. Já existem no projeto: `src/lib/ai/embeddings.ts`,
+`src/lib/ai/config.ts`, `src/lib/jobs/queue.ts`, `src/worker/index.ts` e o teste `tests/integration/rls-pgvector.test.ts`.
 
 ## Regras
 

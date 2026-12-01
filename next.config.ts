@@ -39,9 +39,6 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   serverExternalPackages: ["pino", "pg-boss"],
-  experimental: {
-    serverActions: { bodySizeLimit: "3mb" },
-  },
   turbopack: {
     rules: {
       "*.css": {

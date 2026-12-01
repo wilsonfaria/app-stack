@@ -29,7 +29,7 @@ Referência viva: rode o app e abra `/design`. Tokens em `src/styles/tokens.css`
 **Estados (obrigatório)**
 
 - Carregando: `<Suspense fallback={<TableSkeleton/>}>` ou `Skeleton` no formato final.
-- Vazio: `EmptyState` com o próximo passo ("Envie o primeiro documento").
+- Vazio: `EmptyState` com o próximo passo ("Cadastre o primeiro indicador").
 - Erro: `ErrorState` com mensagem útil; detalhes técnicos só no log.
 - Sucesso: `toast.success` com o resultado ("Documento excluído.").
 

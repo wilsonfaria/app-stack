@@ -31,7 +31,9 @@ o ambiente (.env, pacotes, banco, migrações).
 ## O que vem pronto
 
 - Cadastro/login com sessão em cookie httpOnly, rate limit e bloqueio de senhas vazadas
-- Módulo de exemplo **Documentos**: upload validado, fila, worker gerando embeddings, busca semântica com pgvector
+- Template enxuto: login, painel, `/design`, infraestrutura de fila/worker e embeddings, sem módulo de negócio.
+  Para criar um, peça ao agente: a skill `novo-modulo` segue o padrão com um exemplo completo
+  (`.claude/skills/novo-modulo/reference.md`); busca semântica usa a skill `pgvector`
 - RLS no Postgres com papel restrito `app_runtime` (teste de integração prova o isolamento)
 - Sistema visual com tokens (`src/styles/tokens.css`) e página viva em `/design`
 - Headers de segurança, CSP, checklist de 20 itens (`docs/security-checklist.md`)

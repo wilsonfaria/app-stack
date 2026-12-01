@@ -1,66 +1,31 @@
-import { CheckCircle2, FileText, Layers, Loader } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { PageHeader } from "@/components/states";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState, PageHeader } from "@/components/states";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getDocumentStats } from "@/modules/documents";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Painel" };
 
 export default function DashboardPage() {
   return (
     <>
-      <PageHeader
-        title="Painel"
-        description="Visão geral da sua conta."
-        actions={
-          <Button nativeButton={false} render={<Link href="/app/documents" />}>
-            Novo documento
-          </Button>
-        }
-      />
-      <Suspense fallback={<StatsSkeleton />}>
-        <Stats />
+      <Suspense fallback={<Skeleton className="h-14 w-72" />}>
+        <Greeting />
       </Suspense>
+      <EmptyState
+        icon={LayoutGrid}
+        title="Nenhum módulo ainda"
+        description="Os indicadores e atalhos dos módulos da aplicação aparecem aqui."
+      />
     </>
   );
 }
 
-async function Stats() {
-  const stats = await getDocumentStats();
-  const cards = [
-    { label: "Documentos", value: stats.total, icon: FileText },
-    { label: "Indexados", value: stats.ready, icon: CheckCircle2 },
-    { label: "Em processamento", value: stats.inProgress, icon: Loader },
-    { label: "Trechos vetorizados", value: stats.chunks, icon: Layers },
-  ];
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {cards.map(({ label, value, icon: Icon }) => (
-        <Card key={label}>
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
-            <Icon className="size-4 text-muted-foreground" aria-hidden />
-          </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-semibold tabular-nums">{value.toLocaleString("pt-BR")}</p>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  );
-}
-
-function StatsSkeleton() {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {Array.from({ length: 4 }, (_, i) => (
-        <Skeleton key={i} className="h-28 rounded-xl" />
-      ))}
-    </div>
-  );
+// Reads the session: stays inside <Suspense> so the rest of the page prerenders (Cache Components).
+async function Greeting() {
+  const user = await requireUser();
+  const firstName = user.name.split(" ")[0];
+  return <PageHeader title={`Olá, ${firstName}`} description="Visão geral da sua conta." />;
 }

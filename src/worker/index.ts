@@ -1,19 +1,19 @@
 /**
- * Background worker: long tasks (embeddings, imports) run here, outside the web request.
+ * Background worker: long tasks (embeddings, imports, reports) run here, outside the web request.
  * Run with: pnpm worker   (dev: pnpm dev:all)
  * Node is started with --conditions=react-server so "server-only" modules can be imported.
+ * Import only a module's `jobs` entry here: the worker must not pull in Next.js or React.
  */
 import { getQueue, QUEUES } from "@/lib/jobs/queue";
 import { logger } from "@/lib/logger";
-// Worker imports only the module's jobs entry: it must not pull in Next.js or React.
-import { processEmbedDocument } from "@/modules/documents/jobs";
 
 async function main() {
   const boss = await getQueue();
 
-  await boss.work<{ documentId: string; ownerId: string }>(QUEUES.embedDocument, { batchSize: 1 }, async ([job]) => {
-    if (job) await processEmbedDocument(job.data);
-  });
+  // Register handlers here. Example (see .claude/skills/pgvector/reference.md):
+  // await boss.work<{ documentId: string; ownerId: string }>(QUEUES.embedDocument, { batchSize: 1 }, async ([job]) => {
+  //   if (job) await processEmbedDocument(job.data);
+  // });
 
   logger.info({ queues: Object.values(QUEUES) }, "worker started");
 

@@ -5,29 +5,22 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1796071543999,
+      "when": 1796131046719,
       "tag": "0000_enable_pgvector",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1796071555854,
+      "when": 1796131059814,
       "tag": "0001_init",
       "breakpoints": true
     },
     {
       "idx": 2,
       "version": "7",
-      "when": 1796071558609,
-      "tag": "0002_force_rls",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1796072020458,
-      "tag": "0003_runtime_role",
+      "when": 1796131064011,
+      "tag": "0002_runtime_role",
       "breakpoints": true
     }
   ]

@@ -8,34 +8,38 @@ test("home and design system load", async ({ page }) => {
 });
 
 test("protected area redirects to sign-in", async ({ page }) => {
-  await page.goto("/app/documents");
-  await expect(page).toHaveURL(/\/sign-in\?next=%2Fapp%2Fdocuments/);
+  await page.goto("/app");
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fapp/);
 });
 
-test("sign up, create a document and see it indexed", async ({ page }, testInfo) => {
+test("sign up, sign out and sign in again", async ({ page }, testInfo) => {
   const email = `e2e-${testInfo.project.name}-${Date.now()}@app-stack.test`;
+  const password = `E2e-${crypto.randomUUID()}`;
 
   await page.goto("/sign-up");
   await page.getByLabel("Nome").fill("Pessoa de Teste");
   await page.getByLabel("E-mail").fill(email);
-  await page.getByLabel("Senha").fill(`E2e-${crypto.randomUUID()}`);
+  await page.getByLabel("Senha").fill(password);
   await page.getByRole("button", { name: "Criar conta" }).click();
   await expect(page).toHaveURL(/\/app$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Olá, Pessoa" })).toBeVisible();
 
-  await page.goto("/app/documents");
-  await expect(page.getByText("Nenhum documento ainda")).toBeVisible();
+  await page.getByRole("button", { name: "Sair" }).click();
+  await expect(page).toHaveURL(/\/sign-in/);
+  await page.goto("/app");
+  await expect(page).toHaveURL(/\/sign-in/);
 
-  await page.getByLabel("Título").fill("Manual de atendimento");
-  await page
-    .getByLabel("Conteúdo")
-    .fill("O atendimento deve responder em até dois dias úteis e registrar cada solicitação no sistema.");
-  await page.getByRole("button", { name: "Salvar e indexar" }).click();
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Senha").fill(password);
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Olá, Pessoa" })).toBeVisible({ timeout: 30_000 });
+});
 
-  const row = page.getByRole("row", { name: /Manual de atendimento/ });
-  await expect(row).toBeVisible();
-  // The worker picks the job up and marks it ready.
-  await expect(async () => {
-    await page.reload();
-    await expect(page.getByRole("row", { name: /Manual de atendimento/ }).getByText("Pronto")).toBeVisible();
-  }).toPass({ timeout: 30_000 });
+test("wrong password shows a generic message", async ({ page }) => {
+  await page.goto("/sign-in");
+  await page.getByLabel("E-mail").fill("ninguem@app-stack.test");
+  await page.getByLabel("Senha").fill("senha-errada-123");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  // Same message for unknown e-mail and wrong password. (Not getByRole("alert"): Next's route announcer is one too.)
+  await expect(page.getByText("E-mail ou senha incorretos.")).toBeVisible();
 });

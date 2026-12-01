@@ -1,14 +1,14 @@
 "use client";
 
-import { FileText, LayoutDashboard, Palette } from "lucide-react";
+import { LayoutDashboard, Palette } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
+// Each new module adds its entry here (the novo-modulo skill does it).
 const items = [
   { href: "/app", label: "Painel", icon: LayoutDashboard },
-  { href: "/app/documents", label: "Documentos", icon: FileText },
   { href: "/design", label: "Design system", icon: Palette },
 ] as const;
 

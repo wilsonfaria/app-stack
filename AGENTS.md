@@ -61,7 +61,8 @@ src/
 
 - Fora de um módulo, importe só `@/modules/<nome>`, `/actions`, `/validation`, `/components` ou `/jobs`. O ESLint bloqueia o resto.
 - `lib/` não importa de `modules/`.
-- Novo módulo: use a skill **novo-modulo**.
+- O template não traz módulo de negócio. Novo módulo: use a skill **novo-modulo**, que tem um exemplo completo
+  em `.claude/skills/novo-modulo/reference.md`.
 - API REST separada, Redis, microsserviços: só com necessidade concreta registrada em ADR.
 
 ## Regras obrigatórias
